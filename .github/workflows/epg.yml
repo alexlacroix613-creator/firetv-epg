@@ -24,13 +24,13 @@ jobs:
       - name: Publish epg.xml.gz to gh-pages
         run: |
           set -e
+          git init -q -b gh-pages /tmp/site
+          cd /tmp/site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/site
           cp epg.xml.gz /tmp/site/epg.xml.gz
           touch /tmp/site/.nojekyll
-          cd /tmp/site
-          git init -q -b gh-pages
           git add -A
           git commit -q -m "Update EPG $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
