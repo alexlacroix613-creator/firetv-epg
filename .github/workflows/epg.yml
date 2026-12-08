@@ -29,7 +29,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/site
-          cp epg.xml.gz /tmp/site/epg.xml.gz
+          cp "$GITHUB_WORKSPACE/epg.xml.gz" /tmp/site/epg.xml.gz
           touch /tmp/site/.nojekyll
           git add -A
           git commit -q -m "Update EPG $(date -u +%Y-%m-%dT%H:%MZ)"
